@@ -71,4 +71,19 @@ Update your row when you start or finish modifying shared files so teammates' ag
 - **Next Plan:** Invite the 4 collaborators to `https://github.com/Parthzh/SemanticShield`, have each claim their row/track in `TEAM.md`, and kick off Phase 1 (Weeks 1–3).
 - **Handoffs / Blockers / Questions for Team:** None.
 
+### [2026-12-27 19:51 +05:30] — @Parthzh (Owner — Architecture Refinement)
+- **Agent:** Antigravity (Gemini Helium)
+- **Status:** `DONE`
+- **Branch / Commit:** `main` / updating after `5892849`
+- **Sync Check:** Verified `git fetch origin` + `git pull --rebase origin main` — up to date at `5892849`.
+- **What I Did Exactly:**
+  - Refined client/UI architecture while keeping the core FastAPI + GLiNER2-PII + Redis 7 engine unchanged and leaving the original `.docx` proposal untouched.
+  - Added **Chrome Extension (Manifest V3)** as the primary zero-API-key client directly inside `gemini.google.com` and `chatgpt.com` (using `/v1/sanitize` and `/v1/restore` with in-place DOM restoration and no page refresh).
+  - Replaced Streamlit with **React (Vite) + Tailwind CSS** as the live X-Ray & Benchmark Dashboard powered by FastAPI WebSockets (`/ws/telemetry`), including interactive quasi-identifier graph, risk gauge, benchmark charts, and fallback playground.
+  - Documented the shared backend API contract (`/v1/chat/completions`, `/v1/sanitize`, `/v1/restore`, `/v1/telemetry/session/{id}`, `/ws/telemetry`, `/health`) and deployment model comparison (API proxy vs. MV3 extension vs. future corporate TLS MITM proxy) in `ARCHITECTURE.md`.
+- **Files Touched:** `README.md`, `AGENTS.md`, `ARCHITECTURE.md`, `TEAM.md`, `AGENT_WALL.md`
+- **Next Plan:** Start **Phase 1: Foundation** — scaffold FastAPI backend, Redis 7 Docker Compose setup, shared JSON/WebSocket schemas, Chrome MV3 extension skeleton, and React (Vite) + Tailwind dashboard skeleton.
+- **Handoffs / Blockers / Questions for Team:**
+  - **All tracks:** Review the new **Core Backend API Surface** table in `ARCHITECTURE.md` before building against `/v1/sanitize`, `/v1/restore`, or `/ws/telemetry`.
+
 <!-- APPEND NEW ENTRIES BELOW THIS LINE -->

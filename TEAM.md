@@ -7,10 +7,10 @@ The original proposal defines **4 core engineering tracks**. This repository has
 
 ## Track Summary
 
-- **Track 1 — Cloud Gateway & Streaming:** FastAPI proxy core, OpenAI-compatible `/v1/chat/completions`, upstream LLM connectors (OpenAI/Gemini/Claude), streaming token de-aliasing, Docker/Compose/K8s HPA.
+- **Track 1 — Cloud Gateway & Streaming:** FastAPI proxy core (`/v1/chat/completions`, `/v1/sanitize`, `/v1/restore`, `/ws/telemetry`), upstream LLM connectors (OpenAI/Gemini/Claude), streaming token de-aliasing, Docker/Compose/K8s HPA.
 - **Track 2 — Local NLP & Math Engine (Innovation A):** GLiNER (`gliner_small` / GLiNER2-PII) CPU integration, context-aware regex filters (preserving dates, versions, HTTP codes), linear scalar key engine ($x' = k \cdot x$), un-scaling response parser ($x = x' / k$).
 - **Track 3 — Session Vault & Risk Scoring (Innovation B):** Redis 7 state schema, encryption & DPDP/GDPR TTL policies, quasi-identifier graph, $R_{\text{session}}$ noisy-OR risk scoring, taxonomic generalization rules.
-- **Track 4 — Dashboard, Benchmarking & Research:** Streamlit live dual-inspector UI, 50-profile synthetic multi-turn dataset, Microsoft Presidio + regex baseline, latency profiling (`cProfile` / `pytest`), exhibition demo, patent & paper drafting.
+- **Track 4 — Extension, Web Dashboard, Benchmarking & Research:** Chrome Extension (Manifest V3) for inline protection on `gemini.google.com` & `chatgpt.com`, React (Vite) + Tailwind CSS live X-Ray & benchmark dashboard *(upgraded from Streamlit)*, 50-profile synthetic multi-turn dataset, Microsoft Presidio + regex baseline, latency profiling (`cProfile` / `pytest`), exhibition demo, patent & paper drafting.
 
 ## Member Roster
 

@@ -10,7 +10,13 @@
 - **Core Innovations:**
   - **Innovation A (Math-Consistent Substitution):** Bijective entity aliases + per-session secret scalar $k$ scaling ($x' = k \cdot x$ ingress, $x = x' / k$ egress) so ratios and percentages stay exact.
   - **Innovation B (Multi-Turn Emergent Leakage Vault):** Redis 7 TTL-bound quasi-identifier graph computing $R_{\text{session}} = 1 - \prod (1 - w_i \cdot C_i)$ and generalizing attributes before re-identification risk crosses threshold.
-- **Stack:** Python 3.11, FastAPI, Uvicorn, GLiNER (`gliner_small` / GLiNER2-PII on CPU), Redis 7, Docker/Docker Compose/K8s, Streamlit.
+- **Stack:**
+  - **Backend:** Python 3.11, FastAPI, Uvicorn — exposes `/v1/chat/completions` (OpenAI-compatible egress proxy), `/v1/sanitize` (Stages 1–4), `/v1/restore` (Stage 5), and WebSocket `/ws/telemetry`.
+  - **Local NER:** GLiNER (`gliner_small` / GLiNER2-PII) on CPU (not a local LLM; no GPU needed).
+  - **State Vault:** Redis 7 (TTL-bound, encrypted).
+  - **Browser Client:** Chrome Extension (Manifest V3) for inline protection on `gemini.google.com` & `chatgpt.com` (zero API key required).
+  - **Live Dashboard:** React (Vite) + Tailwind CSS *(upgraded from Streamlit in the original proposal)* — live quasi-identifier graph, risk gauge, before/after X-Ray, benchmark charts, and fallback playground.
+  - **Infra:** Docker / Docker Compose / Kubernetes (HPA).
 - **Targets:** >95% PII & mosaic recall vs Presidio/regex, 100% arithmetic parity ($\Delta = 0.00\%$), 50–150 ms added latency.
 - **Full references:** [`README.md`](./README.md), [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`TEAM.md`](./TEAM.md), [`SemanticShield - 4th Semester Project Proposal.docx`](./SemanticShield%20-%204th%20Semester%20Project%20Proposal.docx).
 
@@ -68,3 +74,4 @@ After **every completed step**:
 - **Preserve modularity across the 4 tracks** — agree on interface contracts (request/response JSON schemas, Redis key schema, module function signatures) on `AGENT_WALL.md` before changing shared contracts.
 - **Explain changes visually/clearly to your human owner** when building features so every team member understands how the real-time flow works.
 - **Do not modify** `SemanticShield - 4th Semester Project Proposal.docx` unless explicitly instructed by the project owner (`@Parthzh`).
+- **Keep backend endpoints decoupled from clients** so the Chrome MV3 extension, React/Vite dashboard, and OpenAI-compatible SDK clients all share the exact same 5-stage pipeline.

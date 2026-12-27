@@ -4,29 +4,39 @@ This document explains visually **how SemanticShield works in real time**, **wha
 
 ---
 
-## 1. End-to-End 5-Stage Pipeline
+## 1. Dual-Mode Deployment Architecture & 5-Stage Pipeline
 
-SemanticShield sits as a transparent, OpenAI-compatible HTTP egress proxy (`https://proxy.internal/v1`). Client applications do not rewrite their business logic — they simply redirect their LLM SDK `base_url` to SemanticShield and pass a `Session-ID` header.
+SemanticShield runs **one shared FastAPI + GLiNER2-PII + Redis 7 backend** (no local LLM server or GPU required!) that serves **two client modes** plus a **real-time web dashboard**:
+
+1. **API Egress Proxy (`POST /v1/chat/completions`):** Drop-in OpenAI-compatible gateway — client apps change a single line (`base_url="http://localhost:8000/v1"` + `Session-ID` header).
+2. **Chrome Extension — Manifest V3 (`POST /v1/sanitize` & `POST /v1/restore`):** Works directly inside **normal `gemini.google.com` and `chatgpt.com` tabs** with **no API key needed**, swapping text in place without refreshing the page.
+3. **React (Vite) + Tailwind CSS Dashboard (`WS /ws/telemetry`):** Live X-Ray view (interactive quasi-identifier graph, risk gauge, raw vs. masked vs. restored payloads, benchmark charts, and fallback demo playground) — upgraded from Streamlit for full visual control.
 
 ```mermaid
 flowchart TB
-    subgraph ClientZone["Trust Boundary: Enterprise / Client Zone"]
-        Client["Client App / LLM SDK<br/>POST /v1/chat/completions<br/>Header: Session-ID"]
-        subgraph Proxy["SemanticShield Stateless FastAPI Proxy"]
-            S1["Stage 1: Ingress Interception & Vault Lookup<br/>Extract Session-ID & hydrate state"]
-            S2["Stage 2: Local Entity & Quantity Extraction<br/>GLiNER2-PII (CPU, in-process) + Regex<br/>Ignore dates, versions, HTTP codes"]
+    subgraph Clients["Client Entry Points"]
+        Ext["Chrome Extension (MV3)<br/>Inline on gemini.google.com / chatgpt.com<br/>(Zero API Key)"]
+        SDK["Client App / LLM SDK<br/>base_url = proxy/v1 + Session-ID"]
+    end
+
+    subgraph ClientZone["Trust Boundary: SemanticShield Server (CPU-Friendly)"]
+        subgraph Proxy["Stateless FastAPI Engine"]
+            S1["Stage 1: Ingress & Vault Lookup<br/>Extract Session-ID & hydrate state"]
+            S2["Stage 2: Local Entity & Quantity Extraction<br/>GLiNER2-PII (CPU) + Regex<br/>Ignore dates, versions, HTTP codes"]
             S3["Stage 3: Emergent Leakage Engine (Innovation B)<br/>Update quasi-identifier graph<br/>Compute R_session & generalize if > threshold"]
             S4["Stage 4: Math-Consistent Substitution (Innovation A)<br/>Bijective entity aliases<br/>Scale values: x' = k · x"]
             S5["Stage 5: Egress Restoration<br/>Un-scale values: x = x' / k<br/>Restore canonical entity names"]
         end
         Redis[("Redis 7 Session Vault<br/>Encrypted, In-Memory, TTL-Bound<br/>• Scalar key k<br/>• Entity ↔ Alias bijection<br/>• Quasi-identifier graph")]
+        Dash["React (Vite) + Tailwind Dashboard<br/>Live Mosaic Graph • Risk Gauge<br/>Benchmarks • Fallback Playground"]
     end
 
     subgraph External["External Cloud Provider"]
-        LLM["Upstream LLM<br/>(OpenAI / Gemini / Claude)"]
+        LLM["Upstream LLM<br/>(Gemini / ChatGPT Web or API)"]
     end
 
-    Client --> S1
+    Ext -->|"POST /v1/sanitize"| S1
+    SDK -->|"POST /v1/chat/completions"| S1
     S1 <-->|"Hydrate / Init session"| Redis
     S1 --> S2 --> S3
     S3 <-->|"Update & read attribute graph"| Redis
@@ -35,8 +45,56 @@ flowchart TB
     S4 -->|"Sanitized & Scaled Prompt"| LLM
     LLM -->|"Response with aliases & scaled math"| S5
     S5 <-->|"Lookup map & scalar k"| Redis
-    S5 -->|"Restored, Exact Output"| Client
+    S5 -->|"Restored, Exact Output"| SDK
+    S5 -.->|"POST /v1/restore (in-place DOM swap)"| Ext
+    Proxy -.->|"WS /ws/telemetry"| Dash
 ```
+
+### Deployment Scope Note (Why Not Router/Wi-Fi Sniffing?)
+
+| Model | How It Works | In Our Project? |
+| :--- | :--- | :--- |
+| **API Gateway Proxy** | Apps set `base_url` to SemanticShield. | **Yes (Core Backend)** |
+| **Chrome Extension (MV3)** | Intercepts send & restores replies directly inside `gemini.google.com` / `chatgpt.com` DOM. | **Yes (Primary Consumer UI)** |
+| **Network-Level Transparent Proxy** | Router/firewall intercepts HTTPS via corporate **Root CA certificate (TLS MITM)**. | **No (Future Enterprise Extension)** — HTTPS prevents passive sniffing without device-level certificate trust. |
+
+### Browser Extension Real-Time UX (`gemini.google.com` / `chatgpt.com`)
+
+```mermaid
+sequenceDiagram
+    actor User as User (Normal Browser Tab)
+    participant Page as gemini.google.com / chatgpt.com
+    participant Ext as SemanticShield Extension (MV3)
+    participant API as FastAPI + GLiNER + Redis 7
+    participant Dash as React (Vite) Live Dashboard
+
+    User->>Page: Types raw prompt & clicks Send
+    Ext->>Page: Intercepts send (no page refresh)
+    Ext->>API: POST /v1/sanitize (raw prompt + chat URL Session-ID)
+    API-->>Dash: WS push (nodes, R_session, scalar k log)
+    API-->>Ext: Sanitized prompt (aliases + x' = k·x + generalization)
+    Ext->>Page: Submits sanitized prompt to Gemini/ChatGPT
+    Note over Page: External servers NEVER see raw names or numbers!
+    Page-->>Ext: Reply renders with aliases & scaled numbers
+    Ext->>API: POST /v1/restore (reply text + Session-ID)
+    API-->>Ext: Restored reply (x = x'/k + canonical names)
+    Ext->>Page: Replaces text nodes in place + subtle shield badge
+```
+
+- **Clean Mode (default):** Looks like normal Gemini/ChatGPT with a tiny `🛡️ Protected` badge.
+- **Inspector Mode:** Clicking `[View masked]` reveals the exact sanitized prompt Gemini/ChatGPT saw and the current $R_{\text{session}}$ score.
+- **Cross-device proof:** Opening the same chat on a phone *without* the extension shows only obfuscated tokens (`Organization_A`, `$37M`, `$29.6M`). Once Redis TTL expires, the mapping is permanently deleted (DPDP/GDPR storage limitation).
+
+### Core Backend API Surface (Shared Contract)
+
+| Endpoint | Method / Protocol | Purpose |
+| :--- | :--- | :--- |
+| `/v1/chat/completions` | `POST` | OpenAI-compatible egress proxy (runs Stages 1–5 end-to-end) |
+| `/v1/sanitize` | `POST` | Stages 1–4 only (used by Chrome MV3 Extension) |
+| `/v1/restore` | `POST` | Stage 5 only (used by Chrome MV3 Extension) |
+| `/v1/telemetry/session/{id}` | `GET` | Snapshot of session risk score, graph nodes, and alias count |
+| `/ws/telemetry` | `WebSocket` | Real-time event stream powering the React (Vite) + Tailwind dashboard |
+| `/health` | `GET` | Container / K8s readiness probe |
 
 ---
 

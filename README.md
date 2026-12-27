@@ -6,7 +6,7 @@
 
 [![Repository](https://img.shields.io/badge/GitHub-Parthzh%2FSemanticShield-181717?logo=github)](https://github.com/Parthzh/SemanticShield)
 [![Team](https://img.shields.io/badge/Team-5%20Members%20(Owner%20%2B%204%20Collaborators)-0A66C2)](#team-structure--workstreams)
-[![Stack](https://img.shields.io/badge/Stack-FastAPI%20%7C%20GLiNER%20%7C%20Redis%207%20%7C%20Streamlit-2EA44F)](#technology-stack)
+[![Stack](https://img.shields.io/badge/Stack-FastAPI%20%7C%20GLiNER%20%7C%20Redis%207%20%7C%20Chrome%20MV3%20%7C%20React%20%2B%20Vite-2EA44F)](#technology-stack)
 
 ---
 
@@ -36,7 +36,14 @@
 
 ## 1. What Is SemanticShield?
 
-**SemanticShield** is a cloud-native, OpenAI-compatible API egress proxy placed transparently between client applications and external commercial LLM providers (OpenAI, Google Gemini, Anthropic Claude, etc.). Clients simply point their SDK base URL to the proxy (e.g., `https://proxy.internal/v1`).
+**SemanticShield** is a cloud-native, **dual-mode privacy engine** backed by a single **FastAPI + GLiNER2-PII + Redis 7** core. It protects both:
+
+1. **Everyday browser AI users (`chatgpt.com` & `gemini.google.com`)** via a **Chrome Extension (Manifest V3)** — works directly inside the normal Gemini/ChatGPT UI with **no API key needed** and no page refresh.
+2. **Developer & enterprise apps** via an **OpenAI-compatible egress API proxy** (`POST /v1/chat/completions`, one-line `base_url` swap).
+
+Alongside them, a **React (Vite) + Tailwind CSS Live X-Ray & Benchmark Dashboard** visualizes the Redis quasi-identifier graph, real-time $R_{\text{session}}$ risk gauge, before/after payloads, and benchmark metrics over WebSockets (`/ws/telemetry`), and acts as a reliable fallback demo playground.
+
+*(Note: The original `.docx` proposal specifies Streamlit for the exhibition UI; the team upgraded the UI layer to **React (Vite) + Tailwind CSS** plus a **Chrome MV3 Extension** for richer real-time graph visualization and direct protection on consumer AI sites.)*
 
 Traditional DLP/privacy proxies suffer from **two critical failures**:
 
@@ -60,22 +67,31 @@ Traditional DLP/privacy proxies suffer from **two critical failures**:
 
 ```mermaid
 flowchart TB
-    Client["Client Application<br/>(POST /v1/chat/completions + Session-ID)"]
-    S1["Stage 1: Ingress Interception & Session Lookup<br/>FastAPI Gateway hydrates encrypted session state from Redis 7"]
-    S2["Stage 2: Local Entity & Quantity Extraction<br/>GLiNER2-PII (CPU, in-process) + Deterministic Regex (preserve dates/versions/HTTP codes)"]
-    S3["Stage 3: Multi-Turn Emergent Leakage Vault (Innovation B)<br/>Update quasi-identifier graph in Redis<br/>Compute R_session = 1 - Π(1 - w_i · C_i)<br/>Generalize if R_session > threshold"]
-    S4["Stage 4: Math-Consistent Transformation (Innovation A)<br/>Bijective aliasing + Linear scaling: x' = k · x"]
-    LLM["Upstream External LLM<br/>(OpenAI / Gemini / Claude)<br/>Sees only aliases & scaled quantities"]
-    S5["Stage 5: Egress Restoration & Delivery<br/>Un-scale values: x = x' / k<br/>Restore canonical entity names from Redis map"]
-    Out["Client Output<br/>(Exact, De-redacted Answer)"]
+    Ext["Chrome Extension (MV3)<br/>Inline on gemini.google.com & chatgpt.com<br/>(No API key needed)"]
+    SDK["Client App / LLM SDK<br/>POST /v1/chat/completions + Session-ID"]
 
-    Client --> S1 --> S2 --> S3 --> S4
-    S4 -->|"Obfuscated Payload"| LLM
-    LLM -->|"Raw Math / Analytical Output"| S5
-    S5 -->|"Restored Exact Result"| Out
+    subgraph Core["SemanticShield Backend (FastAPI + GLiNER2-PII + Redis 7)"]
+        S1["Stage 1: Ingress & Session Lookup<br/>Hydrate session state from Redis 7"]
+        S2["Stage 2: Local Entity & Quantity Extraction<br/>GLiNER2-PII (CPU) + Regex (preserve dates/versions/HTTP codes)"]
+        S3["Stage 3: Multi-Turn Leakage Vault (Innovation B)<br/>Update graph, compute R_session, generalize if > threshold"]
+        S4["Stage 4: Math-Consistent Substitution (Innovation A)<br/>Bijective aliases + x' = k · x"]
+        S5["Stage 5: Egress Restoration<br/>Un-scale x = x' / k + restore canonical names"]
+    end
+
+    LLM["External LLM<br/>(Gemini / ChatGPT Web or Cloud API)"]
+    Dash["React (Vite) + Tailwind Dashboard<br/>Live Mosaic Graph, Risk Gauge,<br/>Benchmarks & Fallback Playground<br/>(WebSocket /ws/telemetry)"]
+
+    Ext -->|"POST /v1/sanitize"| S1
+    SDK -->|"POST /v1/chat/completions"| S1
+    S1 --> S2 --> S3 --> S4
+    S4 -->|"Sanitized + Scaled"| LLM
+    LLM -->|"Raw Math / Reply"| S5
+    S5 -->|"Restored Exact Output"| SDK
+    S5 -.->|"POST /v1/restore (in-place UI swap)"| Ext
+    Core -.->|"Live Telemetry Stream"| Dash
 ```
 
-For full sequence diagrams, the Redis vault schema, the mathematical invariance proof, and the multi-agent Git synchronization flow, see **[`ARCHITECTURE.md`](./ARCHITECTURE.md)**.
+For full sequence diagrams, the **Browser Extension UX flow**, **deployment model comparison** (API Proxy vs. Extension vs. corporate TLS MITM), the Redis vault schema, the math proof, and the multi-agent Git sync flow, see **[`ARCHITECTURE.md`](./ARCHITECTURE.md)**.
 
 ---
 
@@ -97,11 +113,12 @@ For full sequence diagrams, the Redis vault schema, the mathematical invariance 
 
 | Layer | Selected Technology | Justification |
 | :--- | :--- | :--- |
-| **Proxy Gateway** | Python 3.11 / FastAPI / Uvicorn | Native async I/O, low latency, OpenAI-compatible REST API |
-| **Local NER Engine** | GLiNER (`gliner_small` / GLiNER2-PII) | Compact bidirectional encoder, <50ms CPU inference, zero external network calls |
+| **Proxy & API Gateway** | Python 3.11 / FastAPI / Uvicorn | Native async I/O, low latency, OpenAI-compatible `/v1/chat/completions`, plus `/v1/sanitize`, `/v1/restore`, and WebSocket `/ws/telemetry` |
+| **Local NER Engine** | GLiNER (`gliner_small` / GLiNER2-PII) | Compact bidirectional encoder, <50ms CPU inference, zero external network calls (no local LLM server required) |
 | **Session State Store** | Redis 7 (In-Memory KV) | Sub-ms retrieval, native hashes for graph tracking, automatic TTL expiration |
+| **Browser Client** | Chrome Extension (Manifest V3) | Direct inline protection on `gemini.google.com` & `chatgpt.com` — zero API keys, in-place UI restoration |
+| **Exhibition & Analytics UI** | React (Vite) + Tailwind CSS | Full design control, real-time interactive mosaic graph (`React Flow` / `D3`), risk gauge & benchmark charts (`Recharts`), fallback demo playground *(upgraded from Streamlit)* |
 | **Infrastructure** | Docker / Docker Compose / Kubernetes (HPA) | Stateless proxy pods + Redis cluster for horizontal autoscaling |
-| **Exhibition UI** | Streamlit Live Dual-Inspector | Side-by-side view of raw prompt, masked egress payload, and restored output |
 
 ---
 
@@ -131,10 +148,10 @@ The original proposal defines **4 core engineering tracks**. With **5 total memb
 
 | Track | Proposal Role | Core Scope |
 | :--- | :--- | :--- |
-| **Track 1** | Cloud Gateway & Streaming | FastAPI gateway, OpenAI-compatible `/v1/chat/completions`, upstream connectors, streaming de-aliasing, Docker/K8s |
+| **Track 1** | Cloud Gateway & Streaming | FastAPI core (`/v1/chat/completions`, `/v1/sanitize`, `/v1/restore`, `/ws/telemetry`), upstream connectors, streaming de-aliasing, Docker/K8s |
 | **Track 2** | Local NLP & Math Engine | GLiNER2-PII local CPU inference, context-aware regex filters (preserving dates/versions/codes), Innovation A scalar engine & un-scaling parser |
 | **Track 3** | Session Vault & Risk Scoring | Redis 7 schema, encryption & TTL policy, Innovation B quasi-identifier graph, $R_{\text{session}}$ scoring, dynamic taxonomic generalization |
-| **Track 4** | Dashboard & Benchmarking | Streamlit dual-inspector UI, 50-profile synthetic dataset, Presidio baseline comparison, latency profiling, exhibition/paper/patent assets |
+| **Track 4** | Browser Extension, Web Dashboard & Benchmarking | Chrome Extension (MV3) for Gemini/ChatGPT, React (Vite) + Tailwind live X-Ray & benchmark dashboard, 50-profile synthetic dataset, Presidio baseline comparison, latency profiling |
 
 ---
 
@@ -145,7 +162,7 @@ The original proposal defines **4 core engineering tracks**. With **5 total memb
 | **Phase 1: Foundation** | Weeks 1–3 | FastAPI proxy skeleton; Redis integration; upstream API routing | Basic prompt pass-through with active Redis session tracking |
 | **Phase 2: Math Engine** | Weeks 4–6 | GLiNER local deployment; Innovation A linear scalar engine & de-scaling parser | Accurate round-trip arithmetic on obfuscated numbers |
 | **Phase 3: Session Vault** | Weeks 7–9 | Innovation B multi-turn attribute graph; quasi-identifier scoring; dynamic generalization | Automated generalization on multi-turn mosaic test prompts |
-| **Phase 4: Hardening & Exhibition** | Weeks 10–12 | Streamlit live inspector; latency optimization; patent & paper drafting | Live demonstration at 4th Semester Project Exhibition |
+| **Phase 4: Hardening & Exhibition** | Weeks 10–12 | Chrome MV3 Extension (Gemini/ChatGPT) + React (Vite) + Tailwind live X-Ray dashboard; latency optimization; patent & paper drafting | Live demonstration at 4th Semester Project Exhibition |
 
 ---
 
