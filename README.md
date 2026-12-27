@@ -101,6 +101,7 @@ For full sequence diagrams, the **Browser Extension UX flow**, **deployment mode
 | [`NOTES.md`](./NOTES.md) | Clean blank collaborative notes document for exact step-by-step notes |
 | [`ARCHITECTURE.md`](./ARCHITECTURE.md) | Deep-dive visual Mermaid diagrams, real-time flow, and underlying math & privacy theory |
 | [`TEAM.md`](./TEAM.md) | Team roster (Owner + 4 collaborators) mapped to the 4 engineering tracks |
+| [`TASKS.md`](./TASKS.md) | Well-defined Phase 1 assignments, branch rules & verification checklists per track |
 | [`SemanticShield - 4th Semester Project Proposal.docx`](./SemanticShield%20-%204th%20Semester%20Project%20Proposal.docx) | Original 4th-semester project proposal source document (unchanged) |
 | [`SemanticShield_Team_Briefing_v2.pptx`](./SemanticShield_Team_Briefing_v2.pptx) | Clean, high-level 12-slide visual Zoom briefing deck (aims, 2-part flow, extension demo, detection, vault security, agent sync & roadmap) |
 

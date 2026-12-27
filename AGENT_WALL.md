@@ -131,4 +131,19 @@ Update your row when you start or finish modifying shared files so teammates' ag
 - **Next Plan:** Tonight's Zoom briefing with the 4 teammates → claim rows in `TEAM.md` → scaffold Phase 1 (`backend/`, `extension/`, `dashboard/`, `benchmarks/`, `infra/`).
 - **Handoffs / Blockers / Questions for Team:** None.
 
+### [2026-12-27 21:16 +05:30] — @Parthzh (Owner — TASKS.md, UI Ownership & PR Review Rule)
+- **Agent:** Antigravity (Gemini Helium)
+- **Status:** `DONE`
+- **Branch / Commit:** `main` / updating after `0c27a61`
+- **Sync Check:** Verified `git fetch origin` + `git pull --rebase origin main` — up to date at `0c27a61`.
+- **What I Did Exactly:**
+  - Created `TASKS.md` with concrete Phase 1 assignments, folder boundaries, branch naming (`track<N>/@handle/<topic>`), and verification checklists for Owner (`@Parthzh`) + Tracks 1–4.
+  - Updated `TEAM.md` so **`@Parthzh`** owns **all visual UI/UX** (`extension/` UI + `dashboard/` UI) and final PR merges, balancing Track 4 to focus on the 50-profile synthetic dataset, Presidio baseline, automated benchmark runner, and raw `extension/selectors.json`.
+  - Updated `AGENTS.md` with the mandatory **Branch & PR Review Rule** (all code changes go via PR reviewed by `@Parthzh`; UI files reserved for `@Parthzh`).
+  - Linked `TASKS.md` from `README.md`.
+- **Files Touched:** `TASKS.md`, `TEAM.md`, `AGENTS.md`, `README.md`, `AGENT_WALL.md`
+- **Next Plan:** Teammates clone repo, accept GitHub invites, pick Tracks 1–4 in `TEAM.md`, and start their Phase 1 branches from `TASKS.md`.
+- **Handoffs / Blockers / Questions for Team:**
+  - **Tracks 1–4:** Read `TASKS.md` before starting Phase 1 — open PRs against `main` for `@Parthzh` to verify and merge.
+
 <!-- APPEND NEW ENTRIES BELOW THIS LINE -->

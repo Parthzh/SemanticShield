@@ -58,9 +58,12 @@ After **every completed step**:
    ```bash
    git fetch origin
    git pull --rebase origin main
-   git push origin main   # or push feature branch and open PR
+   git push -u origin <your-feature-branch>   # open PR to main for @Parthzh review
    ```
-5. If a conflict happens in `AGENT_WALL.md` or `NOTES.md`, keep **all** entries from every teammate in chronological order.
+5. **Branch & Review Rule (Mandatory):**
+   - Teammates (`Tracks 1–4`) must **work on feature branches** (`track<N>/@<github-handle>/<short-topic>`) and open a **Pull Request (PR)** targeting `main`. Do **not** push code changes directly to `main` — **`@Parthzh`** reviews, verifies (per [`TASKS.md`](./TASKS.md)), and merges all PRs. *(Initial `TEAM.md` registration / `AGENT_WALL.md` logs may go via PR too.)*
+   - **All visual UI / user-facing design** (`extension/` UI/UX/styling and `dashboard/` React/Tailwind UI) is owned exclusively by **`@Parthzh`**. Teammates should NOT alter visual UI files unless explicitly asked by `@Parthzh`.
+6. If a conflict happens in `AGENT_WALL.md` or `NOTES.md`, keep **all** entries from every teammate in chronological order.
 
 ---
 

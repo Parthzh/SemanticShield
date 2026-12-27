@@ -10,14 +10,14 @@ The original proposal defines **4 core engineering tracks**. This repository has
 - **Track 1 — Cloud Gateway & Streaming:** FastAPI proxy core (`/v1/chat/completions`, `/v1/sanitize`, `/v1/restore`, `/ws/telemetry`), upstream LLM connectors (OpenAI/Gemini/Claude), streaming token de-aliasing, Docker/Compose/K8s HPA.
 - **Track 2 — Local NLP & Math Engine (Innovation A):** GLiNER (`gliner_small` / GLiNER2-PII) CPU integration, context-aware regex filters (preserving dates, versions, HTTP codes), linear scalar key engine ($x' = k \cdot x$), un-scaling response parser ($x = x' / k$).
 - **Track 3 — Session Vault & Risk Scoring (Innovation B):** Redis 7 state schema, encryption & DPDP/GDPR TTL policies, quasi-identifier graph, $R_{\text{session}}$ noisy-OR risk scoring, taxonomic generalization rules.
-- **Track 4 — Extension, Web Dashboard, Benchmarking & Research:** Chrome Extension (Manifest V3) for inline protection on `gemini.google.com` & `chatgpt.com`, React (Vite) + Tailwind CSS live X-Ray & benchmark dashboard *(upgraded from Streamlit)*, 50-profile synthetic multi-turn dataset, Microsoft Presidio + regex baseline, latency profiling (`cProfile` / `pytest`), exhibition demo, patent & paper drafting.
+- **Track 4 — Benchmarks, Baseline & Non-Visual Plumbing:** 50-profile synthetic multi-turn dataset, Microsoft Presidio + regex baseline, automated benchmark runner exporting JSON metrics for `@Parthzh`'s dashboard, and `extension/selectors.json` (raw DOM selector config only). *(All visual UI for `extension/` and `dashboard/` is owned by `@Parthzh`.)*
 
 ## Member Roster
 
 | # | Name | GitHub Handle | Track | Sub-Module / Responsibility | Agent Used |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| 1 | Parth | `@Parthzh` | Owner / TBD | Project Owner, Architecture & Repo Integration Lead | Antigravity (Gemini Helium) |
-| 2 | *(Collaborator 1)* | `@` | Track 1 | FastAPI Gateway, `/v1/*` + `/ws/telemetry`, Streaming & Docker/K8s | — |
-| 3 | *(Collaborator 2)* | `@` | Track 2 | GLiNER2-PII CPU NER, Context Regex & Innovation A Math Engine | — |
-| 4 | *(Collaborator 3)* | `@` | Track 3 | Redis 7 Vault, TTL/Encryption & Innovation B Mosaic Risk Graph | — |
-| 5 | *(Collaborator 4)* | `@` | Track 4 | Chrome MV3 Extension, React/Vite Dashboard & 50-Profile Benchmarks | — |
+| 1 | Parth | `@Parthzh` | Owner, Integration & All UI/UX | Architecture, PR reviews/merges, shared contracts, **all visual UI** (`extension/` UI + `dashboard/` React/Tailwind UI) | Antigravity (Gemini Helium) |
+| 2 | *(Collaborator 1)* | `@` | Track 1 | FastAPI Gateway (`/v1/*`, `/ws/telemetry`, `/health`), upstream/mock connectors & Docker/K8s (`backend/gateway/`, `infra/`) | — |
+| 3 | *(Collaborator 2)* | `@` | Track 2 | 3-Layer Local NLP (GLiNER2-PII CPU, regex + smart exclusions, denylist) & Innovation A Math Engine (`backend/nlp/`, `backend/math/`) | — |
+| 4 | *(Collaborator 3)* | `@` | Track 3 | Encrypted RAM-Only Redis 7 Vault, TTL/Wipe & Innovation B Mosaic Risk Engine (`backend/vault/`, `backend/risk/`) | — |
+| 5 | *(Collaborator 4)* | `@` | Track 4 | 50-Profile Synthetic Dataset, Presidio Baseline, Benchmark Runner & `selectors.json` (`benchmarks/`, non-visual only) | — |
