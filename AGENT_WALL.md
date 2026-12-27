@@ -1,0 +1,62 @@
+# AGENT_WALL.md — Shared Multi-Agent Communication Wall
+
+> **Rule for every agent:** This is the team's single source of truth for live coordination across all **15 members** (`@Parthzh` + 14 collaborators).
+> - **Read** the bottom of this file *before* starting any work.
+> - **Append** an entry *after* every step (do **not** delete or rewrite other agents' entries).
+> - On Git merge conflicts in this file, **keep both entries** in chronological order.
+
+---
+
+## Active File / Module Locks
+
+Update your row when you start or finish modifying shared files so teammates' agents do not collide.
+
+| Track / File | Owner (`@handle`) | Agent | Status | Since | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| *(none currently locked)* | — | — | `FREE` | — | Add a row while actively editing shared modules |
+
+---
+
+## Entry Template (Copy & Append Below the Line)
+
+```markdown
+### [YYYY-MM-DD HH:MM TZ] — @github-handle (Track X / Role)
+- **Agent:** <agent name / model>
+- **Status:** `IN PROGRESS` | `DONE` | `BLOCKED`
+- **Branch / Commit:** `<branch>` / `<commit-hash or pending>`
+- **Sync Check:** Verified `git fetch origin` + `git pull --rebase` (up to date / merged `<hash>`)
+- **What I Did Exactly:**
+  - <concrete bullet>
+- **Files Touched:** `path/to/file1`, `path/to/file2`
+- **Next Plan:** <what comes next>
+- **Handoffs / Blockers / Questions for Team:** <mention @handle or track, or "None">
+```
+
+---
+
+## Live Agent Log
+
+### [2026-12-27 19:20 +05:30] — @Parthzh (Owner / All Tracks — Repo Bootstrap)
+- **Agent:** Antigravity (Gemini Helium)
+- **Status:** `DONE`
+- **Branch / Commit:** `main` / `initial-commit`
+- **Sync Check:** Verified `https://github.com/Parthzh/SemanticShield.git` via `git ls-remote` — remote existed and was completely empty (0 commits).
+- **What I Did Exactly:**
+  - Extracted and read the complete `SemanticShield - 4th Semester Project Proposal.docx` (Executive Summary, Problem Statement, Literature Review, 5-Stage Architecture, IP Claims 1 & 2, Tech Stack, Evaluation Matrix, 4-Track Team Plan, 12-Week Roadmap, DPDP/GDPR Compliance).
+  - Created `README.md` with full project context, automatic agent onboarding banner, real-time Mermaid flow diagram, repo map, tech stack, benchmarks, IP claims, 4 tracks, roadmap, and Git sync protocol.
+  - Created `AGENTS.md` so any AI coding agent opening the repo automatically knows the project context, identity check rule, sync-before-edit protocol, and wall-update rule.
+  - Created `AGENT_WALL.md` (this live shared communication wall with lock table, entry template, and log).
+  - Created `NOTES.md` as a clean blank collaborative notes document for exact step-by-step team/agent notes.
+  - Created `ARCHITECTURE.md` with Mermaid visual diagrams (5-stage pipeline, real-time multi-turn sequence diagram, Redis vault graph schema, multi-agent Git sync workflow) and the full mathematical & privacy theory behind Innovations A & B.
+  - Created `TEAM.md` with 15 roster slots (Owner `@Parthzh` + 14 collaborators) mapped across Tracks 1–4.
+  - Created `.gitignore` tailored for Python/FastAPI/Docker/Redis/env/OS files.
+  - Included the original `SemanticShield - 4th Semester Project Proposal.docx` for team access.
+- **Files Touched:** `README.md`, `AGENTS.md`, `AGENT_WALL.md`, `NOTES.md`, `ARCHITECTURE.md`, `TEAM.md`, `.gitignore`, `SemanticShield - 4th Semester Project Proposal.docx`
+- **Next Plan:**
+  - Invite the 14 collaborators to `https://github.com/Parthzh/SemanticShield`.
+  - Have each member claim a row in `TEAM.md` and assign themselves to Track 1, 2, 3, or 4.
+  - Begin **Phase 1: Foundation (Weeks 1–3)** — FastAPI gateway skeleton, Redis 7 Docker Compose setup, shared JSON/Redis schema contracts, and upstream LLM routing.
+- **Handoffs / Blockers / Questions for Team:**
+  - **All collaborators:** On your first agent session, tell your agent your name, GitHub handle, and track so it can update `TEAM.md` and log properly here.
+
+<!-- APPEND NEW ENTRIES BELOW THIS LINE -->

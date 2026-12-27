@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables & secrets (NEVER commit API keys or passwords)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Redis local data
+dump.rdb
+appendonly.aof
+appendonlydir/
+
+# ML model caches (download locally or via Docker volume)
+.cache/
+models_cache/
+hf_cache/
+
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+logs/
