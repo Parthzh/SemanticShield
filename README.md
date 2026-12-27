@@ -36,14 +36,12 @@
 
 ## 1. What Is SemanticShield?
 
-**SemanticShield** is a cloud-native, **dual-mode privacy engine** backed by a single **FastAPI + GLiNER2-PII + Redis 7** core. It protects both:
+**SemanticShield** is a cloud-native privacy engine with **one simple backend** and **two clean user experiences** (no separate standalone chatbot app needed):
 
-1. **Everyday browser AI users (`chatgpt.com` & `gemini.google.com`)** via a **Chrome Extension (Manifest V3)** — works directly inside the normal Gemini/ChatGPT UI with **no API key needed** and no page refresh.
-2. **Developer & enterprise apps** via an **OpenAI-compatible egress API proxy** (`POST /v1/chat/completions`, one-line `base_url` swap).
+1. **Browser Extension (Primary Way — Zero API Key):** Works directly inside normal **`chatgpt.com`** and **`gemini.google.com`** tabs. Prompts are protected before they leave your browser and restored in place with no page refresh.
+2. **Web Dashboard (Live X-Ray + Built-in API-Key Test Box):** A custom **React (Vite) + Tailwind CSS** web app showing the live quasi-identifier graph, multi-turn risk gauge, before/after view, benchmark proof charts, **plus a small built-in section where a user can enter an API key to test directly from the web app** (powered by our backend — no separate third app to build or explain).
 
-Alongside them, a **React (Vite) + Tailwind CSS Live X-Ray & Benchmark Dashboard** visualizes the Redis quasi-identifier graph, real-time $R_{\text{session}}$ risk gauge, before/after payloads, and benchmark metrics over WebSockets (`/ws/telemetry`), and acts as a reliable fallback demo playground.
-
-*(Note: The original `.docx` proposal specifies Streamlit for the exhibition UI; the team upgraded the UI layer to **React (Vite) + Tailwind CSS** plus a **Chrome MV3 Extension** for richer real-time graph visualization and direct protection on consumer AI sites.)*
+*(Note: Under the hood, the backend still exposes the clean `/v1/chat/completions`, `/v1/sanitize`, and `/v1/restore` endpoints so the original `.docx` proposal's OpenAI-compatible design is preserved for the API-key section and automated benchmarks. The original `.docx` proposal stays untouched.)*
 
 Traditional DLP/privacy proxies suffer from **two critical failures**:
 
@@ -67,28 +65,26 @@ Traditional DLP/privacy proxies suffer from **two critical failures**:
 
 ```mermaid
 flowchart TB
-    Ext["Chrome Extension (MV3)<br/>Inline on gemini.google.com & chatgpt.com<br/>(No API key needed)"]
-    SDK["Client App / LLM SDK<br/>POST /v1/chat/completions + Session-ID"]
+    Ext["1. Browser Extension (Primary)<br/>Inline on gemini.google.com & chatgpt.com<br/>(No API key needed)"]
+    Dash["2. Web Dashboard (React + Tailwind)<br/>Live X-Ray Graph • Risk Gauge • Benchmarks<br/>+ Small 'Try with API Key' Section"]
 
-    subgraph Core["SemanticShield Backend (FastAPI + GLiNER2-PII + Redis 7)"]
-        S1["Stage 1: Ingress & Session Lookup<br/>Hydrate session state from Redis 7"]
-        S2["Stage 2: Local Entity & Quantity Extraction<br/>GLiNER2-PII (CPU) + Regex (preserve dates/versions/HTTP codes)"]
-        S3["Stage 3: Multi-Turn Leakage Vault (Innovation B)<br/>Update graph, compute R_session, generalize if > threshold"]
+    subgraph Core["SemanticShield Backend Engine (FastAPI + GLiNER2-PII + Redis 7)"]
+        S1["Stage 1: Ingress & Session Lookup"]
+        S2["Stage 2: Local Entity & Quantity Extraction"]
+        S3["Stage 3: Multi-Turn Leakage Vault (Innovation B)<br/>Generalize if R_session > threshold"]
         S4["Stage 4: Math-Consistent Substitution (Innovation A)<br/>Bijective aliases + x' = k · x"]
-        S5["Stage 5: Egress Restoration<br/>Un-scale x = x' / k + restore canonical names"]
+        S5["Stage 5: Egress Restoration<br/>Un-scale x = x' / k + restore names"]
     end
 
-    LLM["External LLM<br/>(Gemini / ChatGPT Web or Cloud API)"]
-    Dash["React (Vite) + Tailwind Dashboard<br/>Live Mosaic Graph, Risk Gauge,<br/>Benchmarks & Fallback Playground<br/>(WebSocket /ws/telemetry)"]
+    LLM["External LLM<br/>(Gemini / ChatGPT Web or User's API Key)"]
 
     Ext -->|"POST /v1/sanitize"| S1
-    SDK -->|"POST /v1/chat/completions"| S1
+    Dash -->|"Optional API-key test<br/>(/v1/chat/completions)"| S1
     S1 --> S2 --> S3 --> S4
     S4 -->|"Sanitized + Scaled"| LLM
     LLM -->|"Raw Math / Reply"| S5
-    S5 -->|"Restored Exact Output"| SDK
     S5 -.->|"POST /v1/restore (in-place UI swap)"| Ext
-    Core -.->|"Live Telemetry Stream"| Dash
+    Core -.->|"Live Telemetry (WS /ws/telemetry)"| Dash
 ```
 
 For full sequence diagrams, the **Browser Extension UX flow**, **deployment model comparison** (API Proxy vs. Extension vs. corporate TLS MITM), the Redis vault schema, the math proof, and the multi-agent Git sync flow, see **[`ARCHITECTURE.md`](./ARCHITECTURE.md)**.
@@ -106,7 +102,7 @@ For full sequence diagrams, the **Browser Extension UX flow**, **deployment mode
 | [`ARCHITECTURE.md`](./ARCHITECTURE.md) | Deep-dive visual Mermaid diagrams, real-time flow, and underlying math & privacy theory |
 | [`TEAM.md`](./TEAM.md) | Team roster (Owner + 4 collaborators) mapped to the 4 engineering tracks |
 | [`SemanticShield - 4th Semester Project Proposal.docx`](./SemanticShield%20-%204th%20Semester%20Project%20Proposal.docx) | Original 4th-semester project proposal source document (unchanged) |
-| [`SemanticShield_Team_Briefing.pptx`](./SemanticShield_Team_Briefing.pptx) | Visual Zoom briefing deck explaining architecture, extension flow, agent workflow & roadmap |
+| [`SemanticShield_Team_Briefing_v2.pptx`](./SemanticShield_Team_Briefing_v2.pptx) | Clean, high-level 10-slide visual Zoom briefing deck (aims, 2-part flow, extension demo, agent sync & roadmap) |
 
 ---
 
@@ -165,7 +161,7 @@ Every phase reflects the finalized **FastAPI Core + GLiNER2-PII + Redis 7 + Chro
 | **Phase 1: Foundation & Contracts** | Weeks 1–3 | FastAPI proxy skeleton (`/v1/chat/completions`, `/v1/sanitize`, `/v1/restore`, `/ws/telemetry`, `/health`); Redis 7 + Docker Compose; upstream LLM connector + mock mode; Chrome MV3 extension skeleton (`selectors.js`); React (Vite) + Tailwind dashboard skeleton; shared JSON/Redis/WS contract | Prompt pass-through with active Redis session tracking + MV3/Dashboard connected to `/health` & `/ws/telemetry` |
 | **Phase 2: NLP & Math Engine (Innovation A)** | Weeks 4–6 | GLiNER2-PII CPU deployment (no GPU/LLM server); context-aware regex filters (preserving dates, versions, HTTP codes); bijective entity aliaser; linear scalar engine ($x' = k \cdot x$) & un-scaling parser ($x = x' / k$); wire both API proxy and `/v1/sanitize` + `/v1/restore` | 100% round-trip arithmetic parity ($\Delta = 0.00\%$) on obfuscated numbers across both API & extension modes |
 | **Phase 3: Session Vault & Live Telemetry (Innovation B)** | Weeks 7–9 | Redis 7 encrypted state schema & DPDP/GDPR TTL policies; multi-turn quasi-identifier graph; noisy-OR $R_{\text{session}}$ scoring; dynamic taxonomic generalization; live WebSocket push to React (Vite) mosaic node graph & risk gauge; MV3 per-chat `Session-ID` tracking | Automatic generalization on multi-turn mosaic test prompts + real-time graph updates visible in React dashboard |
-| **Phase 4: Extension Polish, Benchmarks & Exhibition** | Weeks 10–12 | Chrome MV3 inline UX on `gemini.google.com` & `chatgpt.com` (Clean Mode + `[View masked]` Inspector Mode + smooth streaming restore); React (Vite) benchmark charts (50-profile suite vs. Presidio/regex) & fallback chat playground; latency optimization (50–150 ms); DPDP/GDPR TTL expiry demo; patent & paper drafting | Live side-by-side exhibition demo: Gemini/ChatGPT + MV3 Extension on left, React X-Ray Dashboard on right |
+| **Phase 4: Extension Polish, Benchmarks & Exhibition** | Weeks 10–12 | Chrome MV3 inline UX on `gemini.google.com` & `chatgpt.com` (Clean Mode + `[View masked]` Inspector Mode + smooth streaming restore); React (Vite) benchmark charts (50-profile suite vs. Presidio/regex) + small **"Try with API Key"** section; latency optimization (50–150 ms); DPDP/GDPR TTL expiry demo; patent & paper drafting | Live side-by-side exhibition demo: Gemini/ChatGPT + MV3 Extension on left, React X-Ray Dashboard on right |
 
 ### Planned Repository Layout (Next Step — Phase 1 Scaffold)
 

@@ -10,13 +10,10 @@
 - **Core Innovations:**
   - **Innovation A (Math-Consistent Substitution):** Bijective entity aliases + per-session secret scalar $k$ scaling ($x' = k \cdot x$ ingress, $x = x' / k$ egress) so ratios and percentages stay exact.
   - **Innovation B (Multi-Turn Emergent Leakage Vault):** Redis 7 TTL-bound quasi-identifier graph computing $R_{\text{session}} = 1 - \prod (1 - w_i \cdot C_i)$ and generalizing attributes before re-identification risk crosses threshold.
-- **Stack:**
-  - **Backend:** Python 3.11, FastAPI, Uvicorn — exposes `/v1/chat/completions` (OpenAI-compatible egress proxy), `/v1/sanitize` (Stages 1–4), `/v1/restore` (Stage 5), and WebSocket `/ws/telemetry`.
-  - **Local NER:** GLiNER (`gliner_small` / GLiNER2-PII) on CPU (not a local LLM; no GPU needed).
-  - **State Vault:** Redis 7 (TTL-bound, encrypted).
-  - **Browser Client:** Chrome Extension (Manifest V3) for inline protection on `gemini.google.com` & `chatgpt.com` (zero API key required).
-  - **Live Dashboard:** React (Vite) + Tailwind CSS *(upgraded from Streamlit in the original proposal)* — live quasi-identifier graph, risk gauge, before/after X-Ray, benchmark charts, and fallback playground.
-  - **Infra:** Docker / Docker Compose / Kubernetes (HPA).
+- **Product Surfaces (2 clean experiences, no separate 3rd chatbot app):**
+  1. **Browser Extension (Primary — Zero API Key):** Chrome MV3 inline protection on `gemini.google.com` & `chatgpt.com` via `/v1/sanitize` + `/v1/restore`.
+  2. **Live Web Dashboard (React Vite + Tailwind CSS):** Real-time quasi-identifier graph, risk gauge, before/after X-Ray, benchmark charts, **plus a small built-in "Try with API Key" section** calling `/v1/chat/completions` *(upgraded from Streamlit)*.
+- **Backend Stack:** Python 3.11, FastAPI, Uvicorn (`/v1/chat/completions`, `/v1/sanitize`, `/v1/restore`, `/ws/telemetry`, `/health`), GLiNER (`gliner_small` / GLiNER2-PII on CPU — no local LLM/GPU needed), Redis 7 (TTL-bound, encrypted), Docker / Docker Compose / K8s (HPA).
 - **Targets:** >95% PII & mosaic recall vs Presidio/regex, 100% arithmetic parity ($\Delta = 0.00\%$), 50–150 ms added latency.
 - **Full references:** [`README.md`](./README.md), [`ARCHITECTURE.md`](./ARCHITECTURE.md), [`TEAM.md`](./TEAM.md), [`SemanticShield - 4th Semester Project Proposal.docx`](./SemanticShield%20-%204th%20Semester%20Project%20Proposal.docx).
 
