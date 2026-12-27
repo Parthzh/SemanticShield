@@ -234,7 +234,31 @@ Where:
 
 ---
 
-## 5. Multi-Agent Group Sync Flow (5 Members)
+## 5. Sensitivity Detection & Vault Security Model
+
+### 5.1 3-Layer Hybrid Sensitivity Detection (How We Decide What Is Sensitive)
+
+1. **Layer 1 — Zero-Shot Local AI NER (`GLiNER` / `GLiNER2-PII` on CPU):** Detects both direct PII and context-dependent quasi-identifiers (`person`, `organization`, `city`, `job_title`, `product_name`, `headcount`, `project_codename`, `financial_metric`) without retraining or sending text to the cloud.
+2. **Layer 2 — Deterministic Regex & Smart Exclusions:**
+   - **Catch:** emails, phone numbers, Aadhaar/PAN/SSN, API keys, card numbers, currency/amounts (`$10M`, `₹4.5 Cr`, `€2M`).
+   - **Skip (preserve utility):** calendar years (`2026`), quarters (`Q3`), versions (`Python 3.11`, `v2`), HTTP/error codes (`404`, `500`).
+3. **Layer 3 — Risk Policy Engine (+ Optional Custom Denylist):** Assigns each item an action — **Bijective Alias** (`Apex Corp` → `Organization_A`), **Linear Scale** ($x' = k \cdot x$), or **Taxonomic Generalization** when $R_{\text{session}} > \tau$. Organizations can add custom codenames/client names to a denylist.
+
+### 5.2 Defense-in-Depth Vault Security (How We Protect Stored State)
+
+| Security Layer | Mechanism |
+| :--- | :--- |
+| **Encrypted in RAM** | Session key $k$, alias map, and clue graph are encrypted with **AES-256-GCM / Fernet** before writing to Redis 7 (master key stored separately via env/KMS/secret manager). |
+| **Zero Disk Persistence & Zero Logs** | Redis snapshots disabled (`save ""`, `appendonly no`). Raw prompts, entities, and scalar $k$ are never written to disk or application logs. |
+| **Private Network & TLS** | HTTPS/WSS (TLS 1.3) between clients and backend. Redis port `6379` is never publicly exposed (private Docker/K8s network + TLS + ACL auth). |
+| **Per-Session Isolation** | Random cryptographic `Session-ID` scoped per session prevents cross-user access. |
+| **Auto-Destruction (TTL)** | Strict TTL expiry + manual **"Wipe Session"** permanently deletes $k$, aliases, and clues (DPDP Act & GDPR storage limitation). |
+| **Self-Hosted Trust Boundary** | Designed to run inside the user's own laptop or company's private cloud; raw data never enters a third-party server. |
+| **Optional Client-Held Key** | Zero-trust upgrade: encryption key lives in the user's browser extension so even a Redis admin cannot decrypt vault entries. |
+
+---
+
+## 6. Multi-Agent Group Sync Flow (5 Members)
 
 Because 5 team members (`@Parthzh` + 4 collaborators) may each use an AI agent on this repository, every agent follows a closed synchronization loop:
 

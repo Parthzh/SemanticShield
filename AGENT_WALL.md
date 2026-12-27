@@ -116,4 +116,19 @@ Update your row when you start or finish modifying shared files so teammates' ag
 - **Next Plan:** Present `SemanticShield_Team_Briefing_v2.pptx` on tonight's Zoom call → close/remove old v1 PPTX once unlocked → kick off Phase 1 scaffold.
 - **Handoffs / Blockers / Questions for Team:** None.
 
+### [2026-12-27 21:00 +05:30] — @Parthzh (Owner — Detection & Vault Security Slides + Proposal DOCX Alignment)
+- **Agent:** Antigravity (Gemini Helium)
+- **Status:** `DONE`
+- **Branch / Commit:** `main` / updating after `52275b6`
+- **Sync Check:** Verified `git fetch origin` — synced with `origin/main` at `52275b6` (also staging deletion of superseded v1 `SemanticShield_Team_Briefing.pptx`).
+- **What I Did Exactly:**
+  - Added **2 new visual slides** to `SemanticShield_Team_Briefing_v2.pptx` (now **12 slides** total):
+    - **Slide 7:** *How We Decide What Is Sensitive in a Prompt* (3-layer local funnel + Catch vs. Skip pills).
+    - **Slide 8:** *How We Secure the Vault So Nobody Can Access It* (6-lock Defense-in-Depth grid + Zero-Trust browser-held key callout).
+  - Updated **`SemanticShield - 4th Semester Project Proposal.docx`** (per explicit instruction from `@Parthzh`) while preserving original styles/tables: aligned Executive Summary, Stage 1 & Stage 2 (3-layer detection), Tech Stack table (Chrome MV3 + React/Vite + AES-256-GCM/TLS 1.3), 5-member Team Allocation, updated 12-Week Roadmap, and added the Defense-in-Depth Vault Security subsection.
+  - Added **Section 5: Sensitivity Detection & Vault Security Model** to `ARCHITECTURE.md` and updated `README.md` deck slide count to 12.
+- **Files Touched:** `SemanticShield_Team_Briefing_v2.pptx`, `SemanticShield - 4th Semester Project Proposal.docx`, `ARCHITECTURE.md`, `README.md`, `AGENT_WALL.md`, removed `SemanticShield_Team_Briefing.pptx`
+- **Next Plan:** Tonight's Zoom briefing with the 4 teammates → claim rows in `TEAM.md` → scaffold Phase 1 (`backend/`, `extension/`, `dashboard/`, `benchmarks/`, `infra/`).
+- **Handoffs / Blockers / Questions for Team:** None.
+
 <!-- APPEND NEW ENTRIES BELOW THIS LINE -->
