@@ -6,7 +6,7 @@
 
 - **Project:** **SemanticShield** — Stateful, Math-Consistent Egress Proxy for Multi-Turn LLM Privacy (4th Semester B.Tech CSE — Cloud Computing & Automation).
 - **Repo:** `https://github.com/Parthzh/SemanticShield`
-- **Owner:** Parth (`@Parthzh`) + **14 collaborators** (15 total team members).
+- **Owner:** Parth (`@Parthzh`) + **4 collaborators** (5 total team members).
 - **Core Innovations:**
   - **Innovation A (Math-Consistent Substitution):** Bijective entity aliases + per-session secret scalar $k$ scaling ($x' = k \cdot x$ ingress, $x = x' / k$ egress) so ratios and percentages stay exact.
   - **Innovation B (Multi-Turn Emergent Leakage Vault):** Redis 7 TTL-bound quasi-identifier graph computing $R_{\text{session}} = 1 - \prod (1 - w_i \cdot C_i)$ and generalizing attributes before re-identification risk crosses threshold.
@@ -27,7 +27,7 @@ Before modifying files, you **must know which human team member's agent you are*
 
 ## 3. Mandatory Sync-Before-Edit Protocol
 
-Run this **before every edit session** so all 15 members stay synchronized:
+Run this **before every edit session** so all 5 members stay synchronized:
 
 1. `git fetch origin`
 2. Check `git status` and `git branch -a`

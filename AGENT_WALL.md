@@ -1,6 +1,6 @@
 # AGENT_WALL.md — Shared Multi-Agent Communication Wall
 
-> **Rule for every agent:** This is the team's single source of truth for live coordination across all **15 members** (`@Parthzh` + 14 collaborators).
+> **Rule for every agent:** This is the team's single source of truth for live coordination across all **5 members** (`@Parthzh` + 4 collaborators).
 > - **Read** the bottom of this file *before* starting any work.
 > - **Append** an entry *after* every step (do **not** delete or rewrite other agents' entries).
 > - On Git merge conflicts in this file, **keep both entries** in chronological order.
@@ -58,5 +58,17 @@ Update your row when you start or finish modifying shared files so teammates' ag
   - Begin **Phase 1: Foundation (Weeks 1–3)** — FastAPI gateway skeleton, Redis 7 Docker Compose setup, shared JSON/Redis schema contracts, and upstream LLM routing.
 - **Handoffs / Blockers / Questions for Team:**
   - **All collaborators:** On your first agent session, tell your agent your name, GitHub handle, and track so it can update `TEAM.md` and log properly here.
+
+### [2026-12-27 19:23 +05:30] — @Parthzh (Owner — Team Size Correction)
+- **Agent:** Antigravity (Gemini Helium)
+- **Status:** `DONE`
+- **Branch / Commit:** `main` / updating after `6513527`
+- **Sync Check:** Verified `git fetch origin` + `git pull --rebase origin main` — up to date at `6513527`.
+- **What I Did Exactly:**
+  - Corrected team size across all docs from 15 members (`@Parthzh` + 14 collaborators) to **5 total members** (`@Parthzh` + 4 collaborators).
+  - Updated `TEAM.md` roster to 5 rows (Owner `@Parthzh` + 4 collaborator slots aligned with Tracks 1–4).
+- **Files Touched:** `README.md`, `AGENTS.md`, `ARCHITECTURE.md`, `TEAM.md`, `AGENT_WALL.md`
+- **Next Plan:** Invite the 4 collaborators to `https://github.com/Parthzh/SemanticShield`, have each claim their row/track in `TEAM.md`, and kick off Phase 1 (Weeks 1–3).
+- **Handoffs / Blockers / Questions for Team:** None.
 
 <!-- APPEND NEW ENTRIES BELOW THIS LINE -->

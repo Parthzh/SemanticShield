@@ -5,14 +5,14 @@
 *B.Tech Computer Science & Engineering (Specialization in Cloud Computing & Automation) — 4th Semester Project Exhibition & Research/IP Prototype*
 
 [![Repository](https://img.shields.io/badge/GitHub-Parthzh%2FSemanticShield-181717?logo=github)](https://github.com/Parthzh/SemanticShield)
-[![Team](https://img.shields.io/badge/Team-15%20Members%20(Owner%20%2B%2014%20Collaborators)-0A66C2)](#team-structure--workstreams)
+[![Team](https://img.shields.io/badge/Team-5%20Members%20(Owner%20%2B%204%20Collaborators)-0A66C2)](#team-structure--workstreams)
 [![Stack](https://img.shields.io/badge/Stack-FastAPI%20%7C%20GLiNER%20%7C%20Redis%207%20%7C%20Streamlit-2EA44F)](#technology-stack)
 
 ---
 
 > ### 🤖 FOR EVERY AI AGENT READING THIS REPO — READ THIS FIRST
 >
-> You are working inside a **shared group repository** owned by **Parth (`@Parthzh`)** with **14 collaborators (15 members total)**. Each member may run their own AI coding agent against this repo.
+> You are working inside a **shared group repository** owned by **Parth (`@Parthzh`)** with **4 collaborators (5 members total)**. Each member may run their own AI coding agent against this repo.
 >
 > **Before you change ANY file or run ANY code change, follow this checklist in order:**
 > 1. **Identify your human owner:** Check [`TEAM.md`](./TEAM.md). If you do not know *which teammate* you belong to (name, GitHub handle, assigned track/sub-module), **ask the user before editing code**.
@@ -88,7 +88,7 @@ For full sequence diagrams, the Redis vault schema, the mathematical invariance 
 | [`AGENT_WALL.md`](./AGENT_WALL.md) | Shared communication wall — every agent posts what it did, files touched, plan, and handoffs |
 | [`NOTES.md`](./NOTES.md) | Clean blank collaborative notes document for exact step-by-step notes |
 | [`ARCHITECTURE.md`](./ARCHITECTURE.md) | Deep-dive visual Mermaid diagrams, real-time flow, and underlying math & privacy theory |
-| [`TEAM.md`](./TEAM.md) | Team roster (Owner + 14 collaborators) mapped to the 4 engineering tracks |
+| [`TEAM.md`](./TEAM.md) | Team roster (Owner + 4 collaborators) mapped to the 4 engineering tracks |
 | [`SemanticShield - 4th Semester Project Proposal.docx`](./SemanticShield%20-%204th%20Semester%20Project%20Proposal.docx) | Original 4th-semester project proposal source document |
 
 ---
@@ -127,7 +127,7 @@ For full sequence diagrams, the Redis vault schema, the mathematical invariance 
 
 ## 7. Team Structure & Workstreams
 
-The original proposal defines **4 core engineering tracks**. With **15 total members** (`@Parthzh` + 14 collaborators), members are organized into pods across these 4 tracks. Claim your slot and register your agent in **[`TEAM.md`](./TEAM.md)**.
+The original proposal defines **4 core engineering tracks**. With **5 total members** (`@Parthzh` + 4 collaborators), members collaborate across these 4 tracks. Claim your slot and register your agent in **[`TEAM.md`](./TEAM.md)**.
 
 | Track | Proposal Role | Core Scope |
 | :--- | :--- | :--- |

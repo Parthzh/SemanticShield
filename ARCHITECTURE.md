@@ -1,6 +1,6 @@
 # SemanticShield — Architecture, Real-Time Flow & Theory
 
-This document explains visually **how SemanticShield works in real time**, **what happens at every stage of a request**, the **mathematical and privacy theory** behind Innovations A & B, and **how all 15 team members' AI agents stay synchronized**.
+This document explains visually **how SemanticShield works in real time**, **what happens at every stage of a request**, the **mathematical and privacy theory** behind Innovations A & B, and **how all 5 team members' AI agents stay synchronized**.
 
 ---
 
@@ -177,9 +177,9 @@ Where:
 
 ---
 
-## 5. Multi-Agent Group Sync Flow (15 Members)
+## 5. Multi-Agent Group Sync Flow (5 Members)
 
-Because 15 team members (`@Parthzh` + 14 collaborators) may each use an AI agent on this repository, every agent follows a closed synchronization loop:
+Because 5 team members (`@Parthzh` + 4 collaborators) may each use an AI agent on this repository, every agent follows a closed synchronization loop:
 
 ```mermaid
 flowchart LR

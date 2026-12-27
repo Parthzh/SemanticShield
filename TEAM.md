@@ -1,6 +1,6 @@
-# TEAM.md — Team Roster & Track Assignments (15 Members)
+# TEAM.md — Team Roster & Track Assignments (5 Members)
 
-The original proposal defines **4 core engineering tracks**. This repository has **1 project owner (`@Parthzh`) + 14 collaborators (15 members total)**, grouped across those 4 tracks.
+The original proposal defines **4 core engineering tracks**. This repository has **1 project owner (`@Parthzh`) + 4 collaborators (5 members total)**, working across those 4 tracks.
 
 > **Instructions for each member / agent:**
 > On your first session, replace a blank row below with your **Name**, **GitHub Handle**, **Track**, **Specific Sub-Module**, and **Agent Tool** (if using one), then commit & log it in [`AGENT_WALL.md`](./AGENT_WALL.md).
@@ -17,17 +17,7 @@ The original proposal defines **4 core engineering tracks**. This repository has
 | # | Name | GitHub Handle | Track | Sub-Module / Responsibility | Agent Used |
 | :-: | :--- | :--- | :--- | :--- | :--- |
 | 1 | Parth | `@Parthzh` | Owner / TBD | Project Owner & Integration Lead | Antigravity (Gemini Helium) |
-| 2 | *(Collaborator 1)* | `@` | TBD | — | — |
-| 3 | *(Collaborator 2)* | `@` | TBD | — | — |
-| 4 | *(Collaborator 3)* | `@` | TBD | — | — |
-| 5 | *(Collaborator 4)* | `@` | TBD | — | — |
-| 6 | *(Collaborator 5)* | `@` | TBD | — | — |
-| 7 | *(Collaborator 6)* | `@` | TBD | — | — |
-| 8 | *(Collaborator 7)* | `@` | TBD | — | — |
-| 9 | *(Collaborator 8)* | `@` | TBD | — | — |
-| 10 | *(Collaborator 9)* | `@` | TBD | — | — |
-| 11 | *(Collaborator 10)* | `@` | TBD | — | — |
-| 12 | *(Collaborator 11)* | `@` | TBD | — | — |
-| 13 | *(Collaborator 12)* | `@` | TBD | — | — |
-| 14 | *(Collaborator 13)* | `@` | TBD | — | — |
-| 15 | *(Collaborator 14)* | `@` | TBD | — | — |
+| 2 | *(Collaborator 1)* | `@` | Track 1 | — | — |
+| 3 | *(Collaborator 2)* | `@` | Track 2 | — | — |
+| 4 | *(Collaborator 3)* | `@` | Track 3 | — | — |
+| 5 | *(Collaborator 4)* | `@` | Track 4 | — | — |
