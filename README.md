@@ -105,7 +105,8 @@ For full sequence diagrams, the **Browser Extension UX flow**, **deployment mode
 | [`NOTES.md`](./NOTES.md) | Clean blank collaborative notes document for exact step-by-step notes |
 | [`ARCHITECTURE.md`](./ARCHITECTURE.md) | Deep-dive visual Mermaid diagrams, real-time flow, and underlying math & privacy theory |
 | [`TEAM.md`](./TEAM.md) | Team roster (Owner + 4 collaborators) mapped to the 4 engineering tracks |
-| [`SemanticShield - 4th Semester Project Proposal.docx`](./SemanticShield%20-%204th%20Semester%20Project%20Proposal.docx) | Original 4th-semester project proposal source document |
+| [`SemanticShield - 4th Semester Project Proposal.docx`](./SemanticShield%20-%204th%20Semester%20Project%20Proposal.docx) | Original 4th-semester project proposal source document (unchanged) |
+| [`SemanticShield_Team_Briefing.pptx`](./SemanticShield_Team_Briefing.pptx) | Visual Zoom briefing deck explaining architecture, extension flow, agent workflow & roadmap |
 
 ---
 
@@ -155,14 +156,28 @@ The original proposal defines **4 core engineering tracks**. With **5 total memb
 
 ---
 
-## 8. 12-Week Implementation Roadmap
+## 8. 12-Week Implementation Roadmap (Updated with Full Architecture)
+
+Every phase reflects the finalized **FastAPI Core + GLiNER2-PII + Redis 7 + Chrome MV3 Extension + React (Vite) Dashboard** plan:
 
 | Phase | Timeline | Core Deliverables | Verification Milestone |
 | :--- | :--- | :--- | :--- |
-| **Phase 1: Foundation** | Weeks 1–3 | FastAPI proxy skeleton; Redis integration; upstream API routing | Basic prompt pass-through with active Redis session tracking |
-| **Phase 2: Math Engine** | Weeks 4–6 | GLiNER local deployment; Innovation A linear scalar engine & de-scaling parser | Accurate round-trip arithmetic on obfuscated numbers |
-| **Phase 3: Session Vault** | Weeks 7–9 | Innovation B multi-turn attribute graph; quasi-identifier scoring; dynamic generalization | Automated generalization on multi-turn mosaic test prompts |
-| **Phase 4: Hardening & Exhibition** | Weeks 10–12 | Chrome MV3 Extension (Gemini/ChatGPT) + React (Vite) + Tailwind live X-Ray dashboard; latency optimization; patent & paper drafting | Live demonstration at 4th Semester Project Exhibition |
+| **Phase 1: Foundation & Contracts** | Weeks 1–3 | FastAPI proxy skeleton (`/v1/chat/completions`, `/v1/sanitize`, `/v1/restore`, `/ws/telemetry`, `/health`); Redis 7 + Docker Compose; upstream LLM connector + mock mode; Chrome MV3 extension skeleton (`selectors.js`); React (Vite) + Tailwind dashboard skeleton; shared JSON/Redis/WS contract | Prompt pass-through with active Redis session tracking + MV3/Dashboard connected to `/health` & `/ws/telemetry` |
+| **Phase 2: NLP & Math Engine (Innovation A)** | Weeks 4–6 | GLiNER2-PII CPU deployment (no GPU/LLM server); context-aware regex filters (preserving dates, versions, HTTP codes); bijective entity aliaser; linear scalar engine ($x' = k \cdot x$) & un-scaling parser ($x = x' / k$); wire both API proxy and `/v1/sanitize` + `/v1/restore` | 100% round-trip arithmetic parity ($\Delta = 0.00\%$) on obfuscated numbers across both API & extension modes |
+| **Phase 3: Session Vault & Live Telemetry (Innovation B)** | Weeks 7–9 | Redis 7 encrypted state schema & DPDP/GDPR TTL policies; multi-turn quasi-identifier graph; noisy-OR $R_{\text{session}}$ scoring; dynamic taxonomic generalization; live WebSocket push to React (Vite) mosaic node graph & risk gauge; MV3 per-chat `Session-ID` tracking | Automatic generalization on multi-turn mosaic test prompts + real-time graph updates visible in React dashboard |
+| **Phase 4: Extension Polish, Benchmarks & Exhibition** | Weeks 10–12 | Chrome MV3 inline UX on `gemini.google.com` & `chatgpt.com` (Clean Mode + `[View masked]` Inspector Mode + smooth streaming restore); React (Vite) benchmark charts (50-profile suite vs. Presidio/regex) & fallback chat playground; latency optimization (50–150 ms); DPDP/GDPR TTL expiry demo; patent & paper drafting | Live side-by-side exhibition demo: Gemini/ChatGPT + MV3 Extension on left, React X-Ray Dashboard on right |
+
+### Planned Repository Layout (Next Step — Phase 1 Scaffold)
+
+```text
+SemanticShield/
+├── backend/       # Track 1 (FastAPI, WS, upstream) + Track 2 (GLiNER, regex, math) + Track 3 (Redis, risk graph)
+├── extension/     # Track 4 — Chrome Manifest V3 extension (content scripts, selectors.js, popup, Clean/Inspector UX)
+├── dashboard/     # Track 4 — React (Vite) + Tailwind CSS live X-Ray graph, risk gauge, benchmarks & fallback playground
+├── benchmarks/    # Track 4 — 50-profile synthetic multi-turn dataset, Presidio baseline & latency profiler
+├── infra/         # Track 1 — Docker Compose (FastAPI + Redis 7), Dockerfiles, K8s HPA manifests, .env.example
+└── docs / root    # README.md, AGENTS.md, AGENT_WALL.md, NOTES.md, ARCHITECTURE.md, TEAM.md, .pptx, .docx
+```
 
 ---
 

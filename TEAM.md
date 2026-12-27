@@ -16,8 +16,8 @@ The original proposal defines **4 core engineering tracks**. This repository has
 
 | # | Name | GitHub Handle | Track | Sub-Module / Responsibility | Agent Used |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| 1 | Parth | `@Parthzh` | Owner / TBD | Project Owner & Integration Lead | Antigravity (Gemini Helium) |
-| 2 | *(Collaborator 1)* | `@` | Track 1 | — | — |
-| 3 | *(Collaborator 2)* | `@` | Track 2 | — | — |
-| 4 | *(Collaborator 3)* | `@` | Track 3 | — | — |
-| 5 | *(Collaborator 4)* | `@` | Track 4 | — | — |
+| 1 | Parth | `@Parthzh` | Owner / TBD | Project Owner, Architecture & Repo Integration Lead | Antigravity (Gemini Helium) |
+| 2 | *(Collaborator 1)* | `@` | Track 1 | FastAPI Gateway, `/v1/*` + `/ws/telemetry`, Streaming & Docker/K8s | — |
+| 3 | *(Collaborator 2)* | `@` | Track 2 | GLiNER2-PII CPU NER, Context Regex & Innovation A Math Engine | — |
+| 4 | *(Collaborator 3)* | `@` | Track 3 | Redis 7 Vault, TTL/Encryption & Innovation B Mosaic Risk Graph | — |
+| 5 | *(Collaborator 4)* | `@` | Track 4 | Chrome MV3 Extension, React/Vite Dashboard & 50-Profile Benchmarks | — |
